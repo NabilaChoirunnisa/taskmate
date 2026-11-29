@@ -73,7 +73,7 @@ try {
 
             if (!is_array($data) || empty($data['title'])) {
                 response(400, [
-                    'message' => 'Task Mate'
+                    'message' => 'Judul tugas wajib diisi'
                 ]);
             }
 
