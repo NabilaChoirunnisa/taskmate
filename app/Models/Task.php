@@ -1,14 +1,10 @@
 
 <?php
 
-class Task
-{
-    private PDO $db;
+require_once __DIR__ . '/../Core/BaseModel.php';
 
-    public function __construct(PDO $db)
-    {
-        $this->db = $db;
-    }
+class Task extends BaseModel
+{
 
     // Mengambil semua data tugas
     public function getAll(): array
@@ -44,7 +40,7 @@ class Task
             'description' => $data['description'] ?? null,
             'category' => $data['category'] ?? null,
             'priority' => $data['priority'] ?? 'Sedang',
-            'deadline' => $data['deadline'] ?: null,
+            'deadline' => ($data['deadline'] ?? null) ?: null,
             'status' => $data['status'] ?? 'Belum Dikerjakan'
         ]);
     }
@@ -69,7 +65,7 @@ class Task
             'description' => $data['description'] ?? null,
             'category' => $data['category'] ?? null,
             'priority' => $data['priority'] ?? 'Sedang',
-            'deadline' => $data['deadline'] ?: null,
+            'deadline' => ($data['deadline'] ?? null) ?: null,
             'status' => $data['status'] ?? 'Belum Dikerjakan'
         ]);
     }
