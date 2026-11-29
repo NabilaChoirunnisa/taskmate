@@ -1,0 +1,20 @@
+
+# Konfigurasi lokal dan rahasia
+.env
+.env.*
+!.env.example
+
+# Pengaturan lokal Postman
+.postman/
+
+# File pengujian sementara
+test-db.php
+
+# Dependensi
+vendor/
+
+# File sistem Windows
+Thumbs.db
+desktop.ini
+
+/config/database.php

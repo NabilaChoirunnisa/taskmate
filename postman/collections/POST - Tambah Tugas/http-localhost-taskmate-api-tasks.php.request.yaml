@@ -1,0 +1,23 @@
+$kind: http-request
+name: http://localhost/taskmate/api/tasks.php
+description: ""
+url: http://localhost/taskmate/api/tasks.php
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Belajar Pemrograman PHP\",\r
+
+    \    \"description\": \"Membuat aplikasi TaskMate\",\r
+
+    \    \"category\": \"Kuliah\",\r
+
+    \    \"priority\": \"Tinggi\",\r
+
+    \    \"deadline\": \"2026-12-05\",\r
+
+    \    \"status\": \"Belum Dikerjakan\"\r
+
+    }"
+order: 1000
