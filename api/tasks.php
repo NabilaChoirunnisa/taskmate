@@ -1,119 +1,72 @@
-
 <?php
+declare(strict_types=1);
 
-header("Content-Type: application/json; charset=UTF-8");
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
 
-require_once __DIR__ . "/../config/database.php";
-require_once __DIR__ . "/../app/Models/Task.php";
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../app/Models/Task.php';
+require_once __DIR__ . '/../app/Controllers/TaskController.php';
 
-function response(int $status, array $data): void
+function jsonResponse(int $status, array $payload): never
 {
     http_response_code($status);
-    echo json_encode($data);
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
 
 try {
-    $task = new Task($pdo);
+    $taskModel = new Task($pdo);
+    $taskController = new TaskController($taskModel);
+    $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+    $id = isset($_GET['id']) ? filter_var($_GET['id'], FILTER_VALIDATE_INT) : null;
 
-    $method = $_SERVER['REQUEST_METHOD'];
-    $id = isset($_GET['id']) ? (int) $_GET['id'] : null;
-
-    switch ($method) {
-
-        // Menampilkan seluruh tugas atau satu tugas
-        case 'GET':
-            if ($id) {
-                $result = $task->getById($id);
-
-                if (!$result) {
-                    response(404, [
-                        'message' => 'Tugas tidak ditemukan'
-                    ]);
-                }
-
-                response(200, $result);
-            }
-
-            response(200, $task->getAll());
-            break;
-
-        // Menambahkan tugas baru
-        case 'POST':
-            $data = json_decode(file_get_contents("php://input"), true);
-
-            if (!is_array($data) || empty($data['title'])) {
-                response(400, [
-                    'message' => 'Judul tugas wajib diisi'
-                ]);
-            }
-
-            $task->create($data);
-
-            response(201, [
-                'message' => 'Tugas berhasil ditambahkan'
-            ]);
-            break;
-
-        // Mengubah tugas
-        case 'PUT':
-            if (!$id) {
-                response(400, [
-                    'message' => 'ID tugas wajib disertakan'
-                ]);
-            }
-
-            if (!$task->getById($id)) {
-                response(404, [
-                    'message' => 'Tugas tidak ditemukan'
-                ]);
-            }
-
-            $data = json_decode(file_get_contents("php://input"), true);
-
-            if (!is_array($data) || empty($data['title'])) {
-                response(400, [
-                    'message' => 'Judul tugas wajib diisi'
-                ]);
-            }
-
-            $task->update($id, $data);
-
-            response(200, [
-                'message' => 'Tugas berhasil diperbarui'
-            ]);
-            break;
-
-        // Menghapus tugas
-        case 'DELETE':
-            if (!$id) {
-                response(400, [
-                    'message' => 'ID tugas wajib disertakan'
-                ]);
-            }
-
-            if (!$task->getById($id)) {
-                response(404, [
-                    'message' => 'Tugas tidak ditemukan'
-                ]);
-            }
-
-            $task->delete($id);
-
-            response(200, [
-                'message' => 'Tugas berhasil dihapus'
-            ]);
-            break;
-
-        default:
-            response(405, [
-                'message' => 'Metode HTTP tidak diizinkan'
-            ]);
+    if (isset($_GET['id']) && (!$id || $id < 1)) {
+        jsonResponse(400, ['message' => 'ID tugas tidak valid.']);
     }
 
+    switch ($method) {
+        case 'GET':
+            if ($id) {
+                $task = $taskController->show($id);
+                if (!$task) jsonResponse(404, ['message' => 'Tugas tidak ditemukan.']);
+                jsonResponse(200, $task);
+            }
+            $filters = [
+                'q' => trim((string) ($_GET['q'] ?? '')),
+                'status' => trim((string) ($_GET['status'] ?? '')),
+                'priority' => trim((string) ($_GET['priority'] ?? '')),
+                'category' => trim((string) ($_GET['category'] ?? '')),
+            ];
+            jsonResponse(200, $taskController->index($filters));
+
+        case 'POST':
+            $data = json_decode(file_get_contents('php://input'), true);
+            if (!is_array($data)) jsonResponse(400, ['message' => 'Body harus berupa JSON yang valid.']);
+            $newId = $taskModel->create($data);
+            jsonResponse(201, ['message' => 'Tugas berhasil ditambahkan.', 'id' => $newId]);
+
+        case 'PUT':
+            if (!$id) jsonResponse(400, ['message' => 'ID tugas wajib disertakan.']);
+            if (!$taskModel->getById($id)) jsonResponse(404, ['message' => 'Tugas tidak ditemukan.']);
+            $data = json_decode(file_get_contents('php://input'), true);
+            if (!is_array($data)) jsonResponse(400, ['message' => 'Body harus berupa JSON yang valid.']);
+            $taskModel->update($id, $data);
+            jsonResponse(200, ['message' => 'Tugas berhasil diperbarui.']);
+
+        case 'DELETE':
+            if (!$id) jsonResponse(400, ['message' => 'ID tugas wajib disertakan.']);
+            if (!$taskModel->getById($id)) jsonResponse(404, ['message' => 'Tugas tidak ditemukan.']);
+            $taskModel->delete($id);
+            jsonResponse(200, ['message' => 'Tugas berhasil dihapus.']);
+
+        default:
+            header('Allow: GET, POST, PUT, DELETE');
+            jsonResponse(405, ['message' => 'Metode HTTP tidak diizinkan.']);
+    }
+} catch (InvalidArgumentException $e) {
+    jsonResponse(422, ['message' => $e->getMessage()]);
 } catch (Throwable $e) {
-    response(500, [
-        'message' => 'Terjadi kesalahan pada server',
-        'error' => $e->getMessage()
-    ]);
+    error_log('TaskMate API error: ' . $e->getMessage());
+    jsonResponse(500, ['message' => 'Terjadi kesalahan pada server. Periksa log aplikasi.']);
 }

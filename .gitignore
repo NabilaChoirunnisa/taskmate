@@ -1,20 +1,10 @@
-
-# Konfigurasi lokal dan rahasia
 .env
 .env.*
 !.env.example
 
-# Pengaturan lokal Postman
-.postman/
-
-# File pengujian sementara
-test-db.php
-
-# Dependensi
-vendor/
-
-# File sistem Windows
+.DS_Store
 Thumbs.db
-desktop.ini
+*.log
 
-/config/database.php
+.vscode/
+.idea/
