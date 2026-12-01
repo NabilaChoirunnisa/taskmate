@@ -31,3 +31,49 @@ Notifikasi merupakan pengingat pada browser ketika halaman TaskMate terbuka. Ini
 
 ## Batasan keamanan dan penggunaan
 Versi ini ditujukan untuk penggunaan pribadi pada komputer lokal. Karena tidak ada autentikasi, jangan mempublikasikan aplikasi ini ke internet atau jaringan publik tanpa menambahkan autentikasi, otorisasi, proteksi CSRF, dan pengamanan konfigurasi.
+
+## Implementasi Object-Oriented Programming (OOP)
+
+TaskMate menerapkan konsep Object-Oriented Programming (OOP) menggunakan PHP.
+
+### 1. Inheritance
+
+Class `Task` mewarisi class `BaseModel` menggunakan keyword `extends`.
+
+```php
+class Task extends BaseModel
+```
+
+Class `BaseModel` menyediakan koneksi database melalui properti `$db`. Class `Task` menggunakan koneksi tersebut untuk menjalankan operasi database.
+
+### 2. Encapsulation
+
+Class `BaseModel` menggunakan access modifier `protected` pada properti `$db`.
+
+Class `Task` menggunakan konstanta `private` untuk membatasi akses terhadap daftar status dan prioritas tugas. Method `normalize()` juga menggunakan access modifier `private` karena hanya digunakan di dalam class Task.
+
+### 3. Constructor
+
+Constructor pada `BaseModel` menerima objek PDO sebagai parameter dan menyimpannya ke properti `$db`.
+
+```php
+public function __construct(PDO $db)
+{
+    $this->db = $db;
+}
+```
+
+### 4. Controller
+
+Class `TaskController` bertanggung jawab mengatur alur pengambilan data tugas dengan meneruskan permintaan ke class `Task`.
+
+Method yang tersedia meliputi:
+
+- `index()`: mengambil seluruh data tugas berdasarkan filter yang diberikan.
+- `show()`: mengambil satu data tugas berdasarkan ID.
+
+Operasi penambahan, pembaruan, dan penghapusan tugas masih dipanggil langsung melalui objek `Task` pada file `api/tasks.php`.
+
+### 5. Pemisahan Tanggung Jawab
+
+Implementasi ini memisahkan tanggung jawab antara Controller, Model, dan API. Controller menangani pengambilan data melalui Model, sedangkan Model menangani operasi database dan validasi data tugas. File API menangani HTTP request, pemanggilan operasi, dan HTTP response.

@@ -1,21 +1,36 @@
 # TaskMate Academic
 
-**TaskMate Academic** merupakan aplikasi manajemen tugas akademik berbasis web yang dirancang untuk membantu pengguna mengelola aktivitas dan pekerjaan akademik secara terstruktur.
+**Aplikasi Manajemen Tugas Akademik Berbasis Web**
 
-Aplikasi ini menyediakan fitur pencatatan tugas, pengaturan prioritas, pemantauan progres, pengelolaan deadline, kalender akademik, statistik tugas, serta ekspor laporan.
+## Identitas Mahasiswa
 
-TaskMate dikembangkan sebagai aplikasi pengelolaan tugas pribadi untuk satu pengguna dengan menggunakan PHP, MySQL, JavaScript, dan Docker.
+| Keterangan | Identitas |
+|---|---|
+| Nama | Nabila Choirunnisa |
+| NIM | 2371020022 |
+| Kelas | 7 D |
+
+## Tautan Proyek
+
+- Repository GitHub: https://github.com/NabilaChoirunnisa/taskmate
+- Video Tutorial: Dalam proses pembuatan.
 
 ---
 
-## 1. Fitur Utama
+## 1. Deskripsi Aplikasi
 
-TaskMate memiliki beberapa fitur utama:
+TaskMate Academic merupakan aplikasi manajemen tugas akademik berbasis web yang dirancang untuk membantu pengguna mengelola aktivitas dan pekerjaan akademik secara terstruktur.
+
+Aplikasi ini menyediakan fitur pencatatan tugas, pengaturan prioritas, pemantauan progres, pengelolaan deadline, kalender akademik, statistik tugas, serta ekspor laporan.
+
+TaskMate dikembangkan menggunakan PHP, MySQL, JavaScript, dan Docker. Aplikasi dirancang untuk penggunaan pribadi oleh satu pengguna pada lingkungan lokal.
+
+## 2. Fitur Utama
 
 | Fitur | Deskripsi |
 |---|---|
 | Dashboard | Menampilkan ringkasan jumlah tugas dan progres pengerjaan. |
-| Manajemen Tugas | Menambahkan, melihat, mengubah, dan menghapus tugas. |
+| Manajemen Tugas | Menambahkan, melihat, mengubah, dan menghapus tugas (CRUD). |
 | Pencarian | Mencari tugas berdasarkan judul, deskripsi, dan kategori. |
 | Filter | Menyaring tugas berdasarkan status, prioritas, dan kategori. |
 | Kalender | Menampilkan jadwal tugas berdasarkan deadline. |
@@ -23,9 +38,9 @@ TaskMate memiliki beberapa fitur utama:
 | Ekspor CSV | Mengunduh data tugas dalam format CSV. |
 | Notifikasi | Memberikan pengingat deadline melalui browser. |
 
-### Pengelolaan Tugas
+### Informasi Tugas
 
-Setiap tugas memiliki informasi:
+Setiap tugas memiliki atribut:
 - Judul tugas.
 - Deskripsi.
 - Kategori.
@@ -33,19 +48,17 @@ Setiap tugas memiliki informasi:
 - Deadline.
 - Status pengerjaan.
 
-Status pengerjaan terdiri atas:
+**Status pengerjaan:**
 1. Belum Dikerjakan.
 2. Sedang Dikerjakan.
 3. Selesai.
 
-Tingkat prioritas terdiri atas:
+**Tingkat prioritas:**
 1. Rendah.
 2. Sedang.
 3. Tinggi.
 
----
-
-## 2. Teknologi yang Digunakan
+## 3. Teknologi yang Digunakan
 
 | Teknologi | Fungsi |
 |---|---|
@@ -56,14 +69,12 @@ Tingkat prioritas terdiri atas:
 | JavaScript | Interaksi pengguna dan pengelolaan fitur dinamis. |
 | PDO | Penghubung aplikasi dengan database. |
 | Apache | Web server. |
-| Docker | Lingkungan aplikasi dan database. |
-| Docker Compose | Pengelolaan container aplikasi dan database. |
+| Docker | Menjalankan lingkungan aplikasi dan database. |
+| Docker Compose | Mengelola container aplikasi dan database. |
 
----
+## 4. Arsitektur Sistem
 
-## 3. Arsitektur Sistem
-
-TaskMate menggunakan arsitektur aplikasi berbasis pemisahan tanggung jawab.
+TaskMate menggunakan pemisahan tanggung jawab antara antarmuka, API, Controller, Model, dan database.
 
 Komponen sistem terdiri atas:
 
@@ -73,27 +84,31 @@ Komponen sistem terdiri atas:
 
 2. **API Layer**
 
-   Menangani komunikasi antara antarmuka dan server melalui `api/tasks.php`.
+   Menangani komunikasi antara antarmuka dan server melalui `api/tasks.php` menggunakan metode HTTP.
 
-3. **Application dan Model Layer**
+3. **Controller Layer**
 
-   Mengelola proses aplikasi dan operasi data melalui Controller dan Model.
+   Class `TaskController` mengatur proses pengambilan data tugas dengan meneruskan permintaan kepada Model.
 
-4. **Data Access Layer**
+4. **Model Layer**
 
-   Menggunakan PHP Data Objects (PDO) untuk menghubungkan aplikasi dengan database MySQL.
+   Class `Task` menangani operasi database dan validasi data tugas. Class ini mewarisi `BaseModel`.
 
-5. **Database Layer**
+5. **Data Access Layer**
+
+   Menggunakan PHP Data Objects (PDO) untuk menghubungkan aplikasi dengan MySQL.
+
+6. **Database Layer**
 
    Menyimpan informasi tugas pada tabel `tasks`.
 
 ### Alur Kerja Sistem
 
-Browser pengguna → Antarmuka TaskMate → JavaScript → REST-style API → Controller dan Model → PDO → MySQL.
+Browser pengguna → Antarmuka TaskMate → JavaScript → API → Controller/Model → PDO → MySQL.
 
----
+Untuk operasi penambahan, pembaruan, dan penghapusan, endpoint API memanggil objek Model secara langsung. Controller digunakan untuk operasi pengambilan data.
 
-## 4. Struktur Direktori
+## 5. Struktur Direktori
 
 ```text
 taskmate/
@@ -114,8 +129,6 @@ taskmate/
 ├── assets/
 │   ├── css/
 │   │   └── style.css
-│   │
-│   ├── images/
 │   │
 │   └── js/
 │       └── app.js
@@ -139,19 +152,18 @@ taskmate/
 └── README.md
 ```
 
-Keterangan:
+### Keterangan Direktori
+
 - `api/`: endpoint komunikasi aplikasi.
 - `app/Controllers/`: pengelolaan alur permintaan.
-- `app/Models/`: operasi database dan aturan pengelolaan tugas.
-- `app/Core/`: komponen dasar aplikasi.
-- `assets/`: file CSS, JavaScript, dan gambar.
+- `app/Core/`: class dasar aplikasi.
+- `app/Models/`: operasi database dan validasi data tugas.
+- `assets/`: file CSS dan JavaScript.
 - `config/`: konfigurasi koneksi database.
 - `database/`: skema dan data contoh database.
-- `docs/`: dokumentasi sistem.
+- `docs/`: dokumentasi teknis sistem.
 
----
-
-## 5. Struktur Database
+## 6. Struktur Database
 
 TaskMate menggunakan database bernama `taskmate_db` dengan tabel utama `tasks`.
 
@@ -169,25 +181,27 @@ TaskMate menggunakan database bernama `taskmate_db` dengan tabel utama `tasks`.
 
 Database menggunakan MySQL dengan storage engine InnoDB dan karakter UTF-8 (`utf8mb4`).
 
-Skema database tersedia di:
+File skema database tersedia pada:
 
 `database/schema.sql`
 
-Data contoh tersedia secara opsional di:
+Data contoh opsional tersedia pada:
 
 `database/seed.sql`
 
-**Catatan:** Jangan menjalankan data contoh pada database yang sudah berisi data penting apabila tidak ingin menambahkan data baru.
+**Catatan:** Jangan menjalankan data contoh jika tidak ingin menambahkan data baru ke database yang sudah berisi data penting.
 
----
+## 7. Dokumentasi REST API
 
-## 6. Dokumentasi API
+TaskMate menyediakan API untuk mengelola data tugas menggunakan metode HTTP dan format JSON.
 
-API TaskMate menggunakan HTTP method untuk mengelola data tugas.
+### Base URL
 
-Base URL:
+```text
+http://localhost:8080/api/tasks.php
+```
 
-`http://localhost:8080/api/tasks.php`
+### Daftar Endpoint
 
 | Method | Endpoint | Fungsi |
 |---|---|---|
@@ -201,52 +215,106 @@ Base URL:
 
 Endpoint GET mendukung parameter:
 
-- `q`: pencarian berdasarkan kata kunci.
-- `status`: filter berdasarkan status.
-- `priority`: filter berdasarkan prioritas.
-- `category`: filter berdasarkan kategori.
+- `q`: mencari berdasarkan judul, deskripsi, atau kategori.
+- `status`: menyaring berdasarkan status.
+- `priority`: menyaring berdasarkan prioritas.
+- `category`: menyaring berdasarkan kategori.
 
 Contoh:
 
-`http://localhost:8080/api/tasks.php?q=skripsi&priority=Tinggi`
+```text
+http://localhost:8080/api/tasks.php?q=skripsi&priority=Tinggi
+```
 
-### Format Respons
+### Contoh Request POST
 
-API menggunakan format JSON.
+Method: `POST`
 
-Contoh respons ketika tugas berhasil ditambahkan:
+Endpoint:
+
+```text
+http://localhost:8080/api/tasks.php
+```
+
+Header:
+
+```text
+Content-Type: application/json
+```
+
+Body JSON:
 
 ```json
 {
-  "message": "Tugas berhasil ditambahkan.",
-  "id": 1
+  "title": "Menyelesaikan Bab 2",
+  "description": "Menyusun tinjauan pustaka",
+  "category": "Tugas Akhir",
+  "priority": "Tinggi",
+  "deadline": "2026-12-15",
+  "status": "Belum Dikerjakan"
 }
 ```
 
-Kode status HTTP yang digunakan:
-- `200`: permintaan berhasil.
-- `201`: data berhasil dibuat.
-- `400`: permintaan tidak valid.
-- `404`: data tidak ditemukan.
-- `405`: metode HTTP tidak diizinkan.
-- `422`: validasi data gagal.
-- `500`: kesalahan server.
+### Contoh Request PUT
 
----
+Method: `PUT`
 
-## 7. Instalasi dan Konfigurasi
+Endpoint:
+
+```text
+http://localhost:8080/api/tasks.php?id=1
+```
+
+Body JSON menggunakan struktur data yang sama dengan request POST.
+
+### Contoh Request DELETE
+
+Method: `DELETE`
+
+Endpoint:
+
+```text
+http://localhost:8080/api/tasks.php?id=1
+```
+
+### Validasi Data
+
+| Atribut | Ketentuan |
+|---|---|
+| title | Wajib diisi, maksimal 255 karakter. |
+| description | Deskripsi tugas, boleh kosong. |
+| category | Kategori tugas, boleh kosong. |
+| priority | Rendah, Sedang, atau Tinggi. |
+| deadline | Format tanggal YYYY-MM-DD atau kosong. |
+| status | Belum Dikerjakan, Sedang Dikerjakan, atau Selesai. |
+
+### HTTP Response
+
+| Kode | Keterangan |
+|---|---|
+| 200 | Request berhasil. |
+| 201 | Data berhasil dibuat. |
+| 400 | Request tidak valid. |
+| 404 | Data tidak ditemukan. |
+| 405 | Metode HTTP tidak diizinkan. |
+| 422 | Validasi input gagal. |
+| 500 | Terjadi kesalahan server. |
+
+## 8. Instalasi dan Konfigurasi
 
 ### Persyaratan
 
-Sebelum menjalankan TaskMate, pastikan perangkat telah memiliki:
+Sebelum menjalankan TaskMate, pastikan perangkat memiliki:
 
 - Docker Desktop.
 - Visual Studio Code.
-- Git (opsional untuk pengembangan dan pengelolaan versi).
+- Git (untuk clone repository).
 
-Laragon tidak diperlukan untuk menjalankan aplikasi karena PHP, Apache, dan MySQL sudah tersedia melalui Docker.
+Laragon tidak diperlukan untuk menjalankan aplikasi karena PHP, Apache, dan MySQL berjalan melalui Docker.
 
 ### Langkah 1. Clone Repository
+
+Buka terminal dan jalankan:
 
 ```bash
 git clone https://github.com/NabilaChoirunnisa/taskmate.git
@@ -268,7 +336,7 @@ PowerShell:
 Copy-Item .env.example .env
 ```
 
-Buka `.env`, kemudian sesuaikan konfigurasi database.
+Buka file `.env` dan sesuaikan konfigurasi database:
 
 ```env
 DB_HOST=db
@@ -278,7 +346,9 @@ DB_PASSWORD=password_database
 MYSQL_ROOT_PASSWORD=password_database
 ```
 
-Gunakan password yang sama untuk kedua variabel password tersebut.
+Gunakan password yang sama untuk `DB_PASSWORD` dan `MYSQL_ROOT_PASSWORD`.
+
+File `.env` berisi konfigurasi pribadi dan tidak boleh diunggah ke repository GitHub. Gunakan `.env.example` sebagai contoh konfigurasi.
 
 ### Langkah 3. Menjalankan Docker
 
@@ -288,27 +358,45 @@ Jalankan:
 docker compose up -d --build
 ```
 
-Perintah tersebut membangun image aplikasi dan menjalankan container.
+Perintah tersebut membangun image aplikasi dan menjalankan container aplikasi serta database.
 
-### Langkah 4. Memeriksa Container
+### Langkah 4. Inisialisasi Database
+
+Untuk instalasi baru, pastikan database `taskmate_db` sudah tersedia dan container database dalam kondisi berjalan.
+
+Jalankan perintah berikut di PowerShell untuk membuat tabel berdasarkan skema:
+
+```powershell
+Get-Content .\database\schema.sql -Raw | docker exec -i taskmate_db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" taskmate_db'
+```
+
+Skema menggunakan `CREATE TABLE IF NOT EXISTS`, sehingga tidak membuat ulang tabel yang sudah tersedia.
+
+Langkah ini diperlukan pada instalasi baru yang belum memiliki tabel `tasks`.
+
+### Langkah 5. Memeriksa Container
+
+Jalankan:
 
 ```bash
 docker compose ps
 ```
 
-Pastikan container aplikasi dan database berjalan dengan status yang sesuai.
+Pastikan container aplikasi dan database berjalan dengan status yang sesuai. Container database harus berstatus healthy.
 
-### Langkah 5. Membuka Aplikasi
+### Langkah 6. Membuka Aplikasi
 
-Akses TaskMate melalui browser:
+Buka browser dan akses:
 
-`http://localhost:8080`
+```text
+http://localhost:8080
+```
 
----
+TaskMate siap digunakan.
 
-## 8. Pengujian Aplikasi
+## 9. Pengujian Aplikasi
 
-Pengujian dilakukan untuk memastikan fitur utama berjalan sesuai fungsinya.
+Berikut skenario pengujian fitur utama TaskMate.
 
 | No. | Fitur | Hasil yang Diharapkan |
 |---|---|---|
@@ -321,11 +409,40 @@ Pengujian dilakukan untuk memastikan fitur utama berjalan sesuai fungsinya.
 | 7 | Kalender | Deadline muncul pada tanggal yang sesuai. |
 | 8 | Statistik | Ringkasan mengikuti kondisi data. |
 | 9 | Ekspor CSV | Data berhasil diunduh dalam format CSV. |
-| 10 | Notifikasi | Browser menampilkan pengingat sesuai kondisi deadline. |
+| 10 | Notifikasi | Browser memberikan pengingat sesuai kondisi deadline. |
 
----
+### Pengujian API Menggunakan PowerShell
 
-## 9. Batasan Sistem
+**1. Mengambil seluruh data tugas**
+
+```powershell
+Invoke-RestMethod "http://localhost:8080/api/tasks.php"
+```
+
+**2. Mencari tugas**
+
+```powershell
+Invoke-RestMethod "http://localhost:8080/api/tasks.php?q=skripsi"
+```
+
+**3. Menambahkan tugas**
+
+```powershell
+$body = @{
+    title = "Pengujian API"
+    description = "Menguji penambahan data"
+    category = "Akademik"
+    priority = "Sedang"
+    deadline = "2026-12-15"
+    status = "Belum Dikerjakan"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:8080/api/tasks.php" -Method POST -ContentType "application/json" -Body $body
+```
+
+Pengujian PUT dan DELETE dapat dilakukan dengan menggunakan ID tugas yang tersedia pada database. Pastikan menggunakan data pengujian agar tidak menghapus tugas penting.
+
+## 10. Batasan Sistem dan Keamanan
 
 TaskMate dikembangkan untuk pengelolaan tugas akademik pribadi dengan ruang lingkup satu pengguna.
 
@@ -335,115 +452,56 @@ Batasan aplikasi:
 2. Tidak mendukung pengelolaan banyak akun.
 3. Notifikasi menggunakan Browser Notification API dan memerlukan halaman aplikasi terbuka.
 4. Aplikasi ditujukan untuk penggunaan lokal.
-5. Aplikasi belum dirancang untuk penggunaan publik tanpa penambahan mekanisme keamanan.
+5. Aplikasi belum dirancang untuk penggunaan publik tanpa pengembangan keamanan tambahan.
 
 Untuk penerapan pada lingkungan publik, diperlukan pengembangan lebih lanjut, termasuk autentikasi, otorisasi, perlindungan CSRF, dan pengamanan konfigurasi server.
 
----
-
-## 10. Dokumentasi Tambahan
-
-Dokumentasi teknis lebih lanjut tersedia di:
-
-`docs/system-documentation.md`
-
----
-
-## 11. Pengelolaan Database
+## 11. Pengelolaan Database dan Container
 
 TaskMate menggunakan Docker volume bernama `db_data` untuk mempertahankan penyimpanan database.
 
-Perintah menjalankan aplikasi:
+**Menjalankan aplikasi:**
 
 ```bash
 docker compose up -d
 ```
 
-Perintah menghentikan container:
+**Menghentikan container:**
 
 ```bash
 docker compose down
 ```
 
+**Melihat status container:**
+
+```bash
+docker compose ps
+```
+
+**Melihat log aplikasi:**
+
+```bash
+docker compose logs app
+```
+
+**Melihat log database:**
+
+```bash
+docker compose logs db
+```
+
 **Peringatan:** Hindari menjalankan `docker compose down -v` jika ingin mempertahankan data database karena perintah tersebut menghapus volume yang digunakan oleh database.
 
-## Dokumentasi REST API
+## 12. Dokumentasi Tambahan
 
-TaskMate menyediakan REST API untuk mengelola data tugas menggunakan metode HTTP.
+Dokumentasi teknis lebih lanjut tersedia pada:
 
-### Base URL
+`docs/system-documentation.md`
 
-`http://localhost:8080/api/tasks.php`
+Dokumentasi tersebut menjelaskan arsitektur, struktur sistem, implementasi Object-Oriented Programming (OOP), serta batasan penggunaan aplikasi.
 
-### Endpoint API
+---
 
-| Metode | Endpoint | Fungsi |
-|---|---|---|
-| GET | `/api/tasks.php` | Mengambil seluruh tugas |
-| GET | `/api/tasks.php?id=1` | Mengambil tugas berdasarkan ID |
-| POST | `/api/tasks.php` | Menambahkan tugas |
-| PUT | `/api/tasks.php?id=1` | Memperbarui tugas |
-| DELETE | `/api/tasks.php?id=1` | Menghapus tugas |
+**TaskMate Academic**
 
-### Parameter pencarian dan filter
-
-Endpoint GET mendukung parameter:
-
-- `q`: mencari berdasarkan judul, deskripsi, atau kategori.
-- `status`: memfilter status tugas.
-- `priority`: memfilter prioritas.
-- `category`: memfilter kategori.
-
-Contoh:
-
-`GET /api/tasks.php?q=skripsi&priority=Tinggi`
-
-### Contoh request POST
-
-```json
-{
-  "title": "Menyelesaikan Bab 2",
-  "description": "Menyusun tinjauan pustaka",
-  "category": "Tugas Akhir",
-  "priority": "Tinggi",
-  "deadline": "2026-12-15",
-  "status": "Belum Dikerjakan"
-}
-```
-
-### Format data
-
-- `title`: wajib diisi, maksimal 255 karakter.
-- `description`: deskripsi tugas.
-- `category`: kategori tugas.
-- `priority`: Rendah, Sedang, atau Tinggi.
-- `deadline`: tanggal dengan format YYYY-MM-DD.
-- `status`: Belum Dikerjakan, Sedang Dikerjakan, atau Selesai.
-
-### HTTP Response
-
-| Status | Keterangan |
-|---|---|
-| 200 | Request berhasil |
-| 201 | Data berhasil dibuat |
-| 400 | Request tidak valid |
-| 404 | Data tidak ditemukan |
-| 405 | Metode HTTP tidak diizinkan |
-| 422 | Validasi input gagal |
-| 500 | Kesalahan server |
-
-### Pengujian API
-
-Pengujian API dapat dilakukan melalui PowerShell menggunakan perintah:
-
-```powershell
-Invoke-RestMethod http://localhost:8080/api/tasks.php
-```
-
-Untuk mencari tugas:
-
-```powershell
-Invoke-RestMethod "http://localhost:8080/api/tasks.php?q=skripsi"
-```
-
-Untuk pengujian POST, PUT, dan DELETE, gunakan PowerShell dengan request HTTP yang sesuai.
+Aplikasi manajemen tugas akademik pribadi berbasis PHP, MySQL, JavaScript, dan Docker.
