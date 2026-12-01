@@ -366,3 +366,84 @@ docker compose down
 ```
 
 **Peringatan:** Hindari menjalankan `docker compose down -v` jika ingin mempertahankan data database karena perintah tersebut menghapus volume yang digunakan oleh database.
+
+## Dokumentasi REST API
+
+TaskMate menyediakan REST API untuk mengelola data tugas menggunakan metode HTTP.
+
+### Base URL
+
+`http://localhost:8080/api/tasks.php`
+
+### Endpoint API
+
+| Metode | Endpoint | Fungsi |
+|---|---|---|
+| GET | `/api/tasks.php` | Mengambil seluruh tugas |
+| GET | `/api/tasks.php?id=1` | Mengambil tugas berdasarkan ID |
+| POST | `/api/tasks.php` | Menambahkan tugas |
+| PUT | `/api/tasks.php?id=1` | Memperbarui tugas |
+| DELETE | `/api/tasks.php?id=1` | Menghapus tugas |
+
+### Parameter pencarian dan filter
+
+Endpoint GET mendukung parameter:
+
+- `q`: mencari berdasarkan judul, deskripsi, atau kategori.
+- `status`: memfilter status tugas.
+- `priority`: memfilter prioritas.
+- `category`: memfilter kategori.
+
+Contoh:
+
+`GET /api/tasks.php?q=skripsi&priority=Tinggi`
+
+### Contoh request POST
+
+```json
+{
+  "title": "Menyelesaikan Bab 2",
+  "description": "Menyusun tinjauan pustaka",
+  "category": "Tugas Akhir",
+  "priority": "Tinggi",
+  "deadline": "2026-12-15",
+  "status": "Belum Dikerjakan"
+}
+```
+
+### Format data
+
+- `title`: wajib diisi, maksimal 255 karakter.
+- `description`: deskripsi tugas.
+- `category`: kategori tugas.
+- `priority`: Rendah, Sedang, atau Tinggi.
+- `deadline`: tanggal dengan format YYYY-MM-DD.
+- `status`: Belum Dikerjakan, Sedang Dikerjakan, atau Selesai.
+
+### HTTP Response
+
+| Status | Keterangan |
+|---|---|
+| 200 | Request berhasil |
+| 201 | Data berhasil dibuat |
+| 400 | Request tidak valid |
+| 404 | Data tidak ditemukan |
+| 405 | Metode HTTP tidak diizinkan |
+| 422 | Validasi input gagal |
+| 500 | Kesalahan server |
+
+### Pengujian API
+
+Pengujian API dapat dilakukan melalui PowerShell menggunakan perintah:
+
+```powershell
+Invoke-RestMethod http://localhost:8080/api/tasks.php
+```
+
+Untuk mencari tugas:
+
+```powershell
+Invoke-RestMethod "http://localhost:8080/api/tasks.php?q=skripsi"
+```
+
+Untuk pengujian POST, PUT, dan DELETE, gunakan PowerShell dengan request HTTP yang sesuai.
