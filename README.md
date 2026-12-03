@@ -13,7 +13,7 @@
 ## Tautan Proyek
 
 - Repository GitHub: https://github.com/NabilaChoirunnisa/taskmate
-- Video Tutorial: Dalam proses pembuatan.
+- Video Tutorial: [Lihat Video Tutorial TaskMate Academic]( https://drive.google.com/drive/folders/1Jp2QxNqL84wJY7kGsGIeK9KzCXg5IBlF?usp=drive_link )
 
 ---
 
